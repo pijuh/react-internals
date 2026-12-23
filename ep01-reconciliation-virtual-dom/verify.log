@@ -1,0 +1,71 @@
+# verify.log — React internals #1: Reconciliation and the virtual DOM (react-internals/ep01-reconciliation-virtual-dom)
+# Generated 2026-12-02 21:23 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# React 19.3.1 + react-dom 19.3.1 (development builds), bundled with esbuild, run in Node or in real Chromium (run-demo.py).
+
+## ./
+
+$ npm ls react react-dom esbuild 2>/dev/null | tail -3
+│ └── react@19.3.1 deduped
+└── react@19.3.1
+[exit 0]
+
+$ npx esbuild element.jsx --bundle --platform=node --format=esm --jsx=automatic --log-level=warning --outfile=build/element.mjs && node build/element.mjs
+{
+  '$$typeof': Symbol(react.transitional.element),
+  type: [Function: LineItem],
+  key: null,
+  props: { label: 'Chai', amount: 350 },
+  _owner: null,
+  _store: {}
+}
+type is the function itself: true
+[exit 0]
+
+$ python3 run-demo.py mutations.jsx "click:Discount Chai" "click:Rebuild by hand"
+root: <ul><li>Chai: KES 350</li><li>Mandazi: KES 120</li><li>Samosa: KES 80</li></ul><button>Discount Chai</button><ul id="plain"></ul><button>Rebuild by hand</button>
+--- click:Discount Chai
+console: React update: nodes added 0, removed 0, text edits 1, attribute edits 0, same <li> elements kept 3 of 3
+root: <ul><li>Chai: KES 300</li><li>Mandazi: KES 120</li><li>Samosa: KES 80</li></ul><button>Discount Chai</button><ul id="plain"></ul><button>Rebuild by hand</button>
+--- click:Rebuild by hand
+console: innerHTML rebuild: nodes added 6, removed 3, text edits 0, attribute edits 0, same <li> elements kept 0 of 3
+root: <ul><li>Chai: KES 300</li><li>Mandazi: KES 120</li><li>Samosa: KES 80</li></ul><button>Discount Chai</button><ul id="plain"><li>Chai: KES 300</li><li>Mandazi: KES 120</li><li>Samosa: KES 80</li></ul><button>Rebuild by hand</button>
+[exit 0]
+
+$ python3 run-demo.py keys-index.jsx "type:Note=extra hot" "click:Add Mandazi at the top"
+root: <ul><li>Chai <input placeholder="Note"></li><li>Samosa <input placeholder="Note"></li></ul><button>Add Mandazi at the top</button>
+--- type:Note=extra hot
+root: <ul><li>Chai <input placeholder="Note"></li><li>Samosa <input placeholder="Note"></li></ul><button>Add Mandazi at the top</button>   [input values: ['extra hot', '']]
+--- click:Add Mandazi at the top
+root: <ul><li>Mandazi <input placeholder="Note"></li><li>Chai <input placeholder="Note"></li><li>Samosa <input placeholder="Note"></li></ul><button>Add Mandazi at the top</button>   [input values: ['extra hot', '', '']]
+[exit 0]
+
+$ python3 run-demo.py keys-id.jsx "type:Note=extra hot" "click:Add Mandazi at the top"
+root: <ul><li>Chai <input placeholder="Note"></li><li>Samosa <input placeholder="Note"></li></ul><button>Add Mandazi at the top</button>
+--- type:Note=extra hot
+root: <ul><li>Chai <input placeholder="Note"></li><li>Samosa <input placeholder="Note"></li></ul><button>Add Mandazi at the top</button>   [input values: ['extra hot', '']]
+--- click:Add Mandazi at the top
+root: <ul><li>Mandazi <input placeholder="Note"></li><li>Chai <input placeholder="Note"></li><li>Samosa <input placeholder="Note"></li></ul><button>Add Mandazi at the top</button>   [input values: ['', 'extra hot', '']]
+[exit 0]
+
+$ python3 run-demo.py type-change.jsx "click:Served: 0" "click:Served: 1" "click:Switch wrapper"
+root: <div><button>Served: 0</button></div><button>Switch wrapper</button>
+--- click:Served: 0
+root: <div><button>Served: 1</button></div><button>Switch wrapper</button>
+--- click:Served: 1
+root: <div><button>Served: 2</button></div><button>Switch wrapper</button>
+--- click:Switch wrapper
+root: <section><button>Served: 0</button></section><button>Switch wrapper</button>
+[exit 0]
+
+$ python3 run-demo.py challenge.jsx "click:20 percent" "click:Hide thanks"
+root: <section><p class="normal">Tip: 10 percent</p><p>Thank you!</p><button>20 percent</button><button>Hide thanks</button></section>
+--- click:20 percent
+console: 20 percent: nodes added 0, removed 0, text edits 1, attribute edits 1
+root: <section><p class="big">Tip: 20 percent</p><p>Thank you!</p><button>20 percent</button><button>Hide thanks</button></section>
+--- click:Hide thanks
+console: Hide thanks: nodes added 0, removed 1, text edits 0, attribute edits 0
+root: <section><p class="big">Tip: 20 percent</p><button>20 percent</button><button>Hide thanks</button></section>
+[exit 0]

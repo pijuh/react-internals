@@ -1,0 +1,44 @@
+[
+ {
+  "course": "React Internals",
+  "n": 1,
+  "slug": "react-internals",
+  "path": "ep01-reconciliation-virtual-dom",
+  "live": "2026-12-28T20:00:00"
+ },
+ {
+  "course": "React Internals",
+  "n": 2,
+  "slug": "react-internals",
+  "path": "ep02-render-and-commit",
+  "live": "2026-12-30T20:00:00"
+ },
+ {
+  "course": "React Internals",
+  "n": 3,
+  "slug": "react-internals",
+  "path": "ep03-hooks-under-the-hood",
+  "live": "2027-01-01T08:00:00"
+ },
+ {
+  "course": "React Internals",
+  "n": 4,
+  "slug": "react-internals",
+  "path": "ep04-scheduling-and-transitions",
+  "live": "2027-01-04T08:00:00"
+ },
+ {
+  "course": "React Internals",
+  "n": 5,
+  "slug": "react-internals",
+  "path": "ep05-suspense-and-lazy",
+  "live": "2027-01-06T08:00:00"
+ },
+ {
+  "course": "React Internals",
+  "n": 6,
+  "slug": "react-internals",
+  "path": "ep06-server-rendering-hydration",
+  "live": "2027-01-08T08:00:00"
+ }
+]
