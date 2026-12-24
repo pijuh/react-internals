@@ -1,0 +1,79 @@
+# verify.log — React internals #2: Render and commit phases (react-internals/ep02-render-and-commit)
+# Generated 2026-12-02 21:26 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# React 19.3.1 + react-dom 19.3.1 (development builds), bundled with esbuild, run in real Chromium (run-demo.py).
+
+## ./
+
+$ python3 run-demo.py phases.jsx "click:Add Samosa"
+console: render App (470)
+console: render Total (470)
+console: layout effect Total: DOM updated, not painted yet
+console: layout effect App
+console: effect Total: after paint
+console: effect App
+root: <p>Total: KES 470</p><button>Add Samosa</button>
+--- click:Add Samosa
+console: --- click
+console: render App (550)
+console: render Total (550)
+console: layout effect Total: DOM updated, not painted yet
+console: layout effect App
+console: effect Total: after paint
+console: effect App
+root: <p>Total: KES 550</p><button>Add Samosa</button>
+[exit 0]
+
+$ python3 run-demo.py children.jsx "click:Served: 0" "click:Served: 1"
+console: Logo rendered 1 time(s)
+console: MemoLogo rendered 1 time(s)
+root: <h1>Seeker Cafe</h1><h2>Seeker Cafe (memo)</h2><button>Served: 0</button>
+--- click:Served: 0
+console: Logo rendered 2 time(s)
+root: <h1>Seeker Cafe</h1><h2>Seeker Cafe (memo)</h2><button>Served: 1</button>
+--- click:Served: 1
+console: Logo rendered 3 time(s)
+root: <h1>Seeker Cafe</h1><h2>Seeker Cafe (memo)</h2><button>Served: 2</button>
+[exit 0]
+
+$ python3 run-demo.py batching.jsx "click:Three updates" "click:Three updates in a timer"
+console: render #1: items 2, tip 10, note ""
+root: <button>Three updates</button><button>Three updates in a timer</button>
+--- click:Three updates
+console: render #2: items 3, tip 20, note "extra hot"
+root: <button>Three updates</button><button>Three updates in a timer</button>
+--- click:Three updates in a timer
+console: render #3: items 4, tip 0, note "no sugar"
+root: <button>Three updates</button><button>Three updates in a timer</button>
+[exit 0]
+
+$ python3 run-demo.py strict.jsx
+console: render Receipt, call #1
+console: render Receipt, call #2
+console: effect: subscribe
+console: cleanup: unsubscribe
+console: effect: subscribe
+root: <p>Receipt</p>
+[exit 0]
+
+$ python3 run-demo.py impure-mistake.jsx
+root: <p>Items in the order: 2</p>
+[exit 0]
+
+$ python3 run-demo.py challenge.jsx "click:Add"
+console: render List
+console: render Line Chai
+console: layout effect List
+console: effect Line Chai
+root: <ul><li>Chai</li></ul><button>Add</button>
+--- click:Add
+console: render List
+console: render Line Chai
+console: render Line Samosa
+console: layout effect List
+console: effect Line Chai
+console: effect Line Samosa
+root: <ul><li>Chai</li><li>Samosa</li></ul><button>Add</button>
+[exit 0]

@@ -21,7 +21,7 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | # | Lesson | Goes live | Video | Lesson page | Code |
 |---|---|---|---|---|---|
 | #1 | Reconciliation and the Virtual DOM | Wed 23 Dec 2026, 17:00 | [watch](https://www.youtube.com/watch?v=mkZSar-NjLM) | [open](https://academy.pijuh.com/courses/react-internals/episode/1) | [ep01-reconciliation-virtual-dom](ep01-reconciliation-virtual-dom/) |
-| #2 | Render and Commit Phases | Thu 24 Dec 2026, 03:00 | at 03:00 | [open](https://academy.pijuh.com/courses/react-internals/episode/2) | added 24 Dec |
+| #2 | Render and Commit Phases | Thu 24 Dec 2026, 03:00 | [watch](https://www.youtube.com/watch?v=PGNsMcnoJWg) | [open](https://academy.pijuh.com/courses/react-internals/episode/2) | [ep02-render-and-commit](ep02-render-and-commit/) |
 | #3 | Hooks Under the Hood | Thu 24 Dec 2026, 04:30 | at 04:30 | [open](https://academy.pijuh.com/courses/react-internals/episode/3) | added 24 Dec |
 | #4 | Scheduling and Transitions | Thu 24 Dec 2026, 11:00 | at 11:00 | [open](https://academy.pijuh.com/courses/react-internals/episode/4) | added 24 Dec |
 | #5 | Suspense and Lazy Loading | Thu 24 Dec 2026, 14:30 | at 14:30 | [open](https://academy.pijuh.com/courses/react-internals/episode/5) | added 24 Dec |
