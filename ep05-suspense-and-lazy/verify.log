@@ -1,0 +1,69 @@
+# verify.log — React Internals #5: Suspense and lazy loading (react-internals/ep05-suspense-and-lazy)
+# Generated 2026-12-09 21:17 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# React 19.3.1 + react-dom 19.3.1 (development builds), bundled with esbuild, run in real Chromium 157 (run-demo.py, same runner as React Internals #4). mini-suspense.js is plain Node and a toy model, not React's source.
+
+## ./
+
+$ python3 run-demo.py suspense-basic.jsx "wait:1000"
+root: <h1>Seeker Cafe</h1><p>Loading menu...</p>
+--- wait:1000
+root: <h1>Seeker Cafe</h1><ul><li>Chai</li><li>Mandazi</li><li>Samosa</li></ul>
+[exit 0]
+
+$ node mini-suspense.js
+render -> Loading menu...
+retry  -> Menu: Chai, Mandazi
+[exit 0]
+
+$ python3 run-demo.py nested.jsx "wait:700" "wait:1000"
+root: <p>Loading page...</p>
+--- wait:700
+root: <p>Menu: Chai, Mandazi</p><p>Loading reviews...</p>
+--- wait:1000
+root: <p>Menu: Chai, Mandazi</p><p>Reviews: Best chai in town</p>
+[exit 0]
+
+$ python3 run-demo.py uncached.jsx "wait:3000"
+console: Menu render 1
+console: Menu render 2
+console: Menu render 3
+root: <p>Loading menu...</p>
+--- wait:3000
+console: Menu render 4
+console: Menu render 5
+console: Menu render 6
+console: Menu render 7
+console: Menu render 8
+console: Menu render 9
+console: Menu render 10
+console: Menu render 11
+console: Menu render 12
+console: Menu render 13
+console: Menu render 14
+root: <p>Loading menu...</p>
+[exit 0]
+
+$ python3 run-demo.py lazy.jsx "click:Show reviews" "wait:1000"
+root: <button>Show reviews</button>
+--- click:Show reviews
+root: <button>Show reviews</button><p>Loading reviews...</p>
+--- wait:1000
+root: <button>Show reviews</button><p>Reviews: Best chai in town</p>
+[exit 0]
+
+$ python3 run-demo.py tabs.jsx "wait:1000" "click:Orders" "wait:1000" "click:Reviews" "wait:1000"
+root: <button>Orders</button><button>Reviews</button><div style="opacity: 1;"><p>Loading tab...</p></div>
+--- wait:1000
+root: <button>Orders</button><button>Reviews</button><div style="opacity: 1;"><p>Menu loaded</p></div>
+--- click:Orders
+root: <button>Orders</button><button>Reviews</button><div style="opacity: 1;"><p style="display: none !important;">Menu loaded</p><p>Loading tab...</p></div>
+--- wait:1000
+root: <button>Orders</button><button>Reviews</button><div style="opacity: 1;"><p style="">Orders loaded</p></div>
+--- click:Reviews
+root: <button>Orders</button><button>Reviews</button><div style="opacity: 0.5;"><p style="">Orders loaded</p></div>
+--- wait:1000
+root: <button>Orders</button><button>Reviews</button><div style="opacity: 1;"><p style="">Reviews loaded</p></div>
+[exit 0]
