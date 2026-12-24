@@ -1,0 +1,58 @@
+# verify.log — React internals #3: Hooks under the hood (react-internals/ep03-hooks-under-the-hood)
+# Generated 2026-12-02 21:28 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# React 19.3.1 + react-dom 19.3.1 (development builds), bundled with esbuild, run in real Chromium (run-demo.py). mini-hooks.js is plain Node.
+
+## ./
+
+$ node mini-hooks.js
+render 1: {"customer":"guest","items":2} slots: ["Wanjiku",3]
+render 2: {"customer":"Wanjiku","items":3} slots: ["Wanjiku",3]
+render 3: {"customer":"Wanjiku","tip":3} slots: ["Wanjiku",3]
+[exit 0]
+
+$ python3 run-demo.py stale.jsx "click:Add 3 with a value" "click:Add 3 with an updater"
+root: <p>Served: 0</p><button>Add 3 with a value</button><button>Add 3 with an updater</button>
+--- click:Add 3 with a value
+root: <p>Served: 1</p><button>Add 3 with a value</button><button>Add 3 with an updater</button>
+--- click:Add 3 with an updater
+root: <p>Served: 4</p><button>Add 3 with a value</button><button>Add 3 with an updater</button>
+[exit 0]
+
+$ python3 run-demo.py stale-timer.jsx "wait:1700"
+root: <p>Stuck timer: 1</p><p>Updater timer: 1</p>
+--- wait:1700
+root: <p>Stuck timer: 1</p><p>Updater timer: 8</p>
+[exit 0]
+
+$ python3 run-demo.py deps-object.jsx "click:Served: 0" "click:Served: 1"
+console: effect with a new object ran 1 time(s)
+console: effect with useMemo ran 1 time(s)
+root: <button>Served: 0</button>
+--- click:Served: 0
+console: effect with a new object ran 2 time(s)
+root: <button>Served: 1</button>
+--- click:Served: 1
+console: effect with a new object ran 3 time(s)
+root: <button>Served: 2</button>
+[exit 0]
+
+$ python3 run-demo.py ref.jsx "click:Count silently" "click:Count silently" "click:Show it"
+root: <p>Shown: 0 | ref holds: 0</p><button>Count silently</button><button>Show it</button>
+--- click:Count silently
+console: ref is now 1
+root: <p>Shown: 0 | ref holds: 0</p><button>Count silently</button><button>Show it</button>
+--- click:Count silently
+console: ref is now 2
+root: <p>Shown: 0 | ref holds: 0</p><button>Count silently</button><button>Show it</button>
+--- click:Show it
+root: <p>Shown: 2 | ref holds: 2</p><button>Count silently</button><button>Show it</button>
+[exit 0]
+
+$ python3 run-demo.py challenge.jsx "click:Click once"
+root: <p>Served: 0</p><button>Click once</button>
+--- click:Click once
+root: <p>Served: 10</p><button>Click once</button>
+[exit 0]
