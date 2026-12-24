@@ -1,0 +1,46 @@
+# verify.log — React Internals #4: Scheduling and transitions (react-internals/ep04-scheduling-and-transitions)
+# Generated 2026-12-09 21:15 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# React 19.3.1 + react-dom 19.3.1, bundled with esbuild, run in real Chromium 157 (run-demo.py: development build; measure.py: production build).
+
+# run-demo.py is the React Internals #1–#3 runner plus one action, now-type, which snapshots at once instead of waiting 300 ms.
+
+## ./
+
+$ python3 run-demo.py two-passes.jsx "type:Search the menu=chai"
+console: render: text="" query=""
+root: <input placeholder="Search the menu" value=""><p>Results for: </p>
+--- type:Search the menu=chai
+console: render: text="c" query=""
+console: render: text="c" query="c"
+console: render: text="ch" query="c"
+console: render: text="ch" query="ch"
+console: render: text="cha" query="ch"
+console: render: text="cha" query="cha"
+console: render: text="chai" query="cha"
+console: render: text="chai" query="chai"
+root: <input placeholder="Search the menu" value="chai"><p>Results for: chai</p>   [input values: ['chai']]
+[exit 0]
+
+$ python3 measure.py blocking deferred deferred-no-memo
+blocking: ms per key [389, 326, 317, 363]
+deferred: ms per key [16, 16, 15, 13]
+deferred-no-memo: ms per key [385, 417, 479, 480]
+[exit 0]
+
+$ python3 run-demo.py interrupt.jsx "now-type:Search the menu=c" "wait:1500" "type:Search the menu=hai" "wait:2500"
+console: committed results for ""
+root: <input placeholder="Search the menu" value=""><p>Results for: </p><ul><li>chai 1</li><li>chai 2</li><li>chai 3</li></ul>
+--- now-type:Search the menu=c
+root: <input placeholder="Search the menu" value="c"><p>Updating results...</p><ul><li>chai 1</li><li>chai 2</li><li>chai 3</li></ul>   [input values: ['c']]
+--- wait:1500
+console: committed results for "c"
+root: <input placeholder="Search the menu" value="c"><p>Results for: c</p><ul><li>chai 1</li><li>chai 2</li><li>chai 3</li></ul>   [input values: ['c']]
+--- type:Search the menu=hai
+console: committed results for "chai"
+root: <input placeholder="Search the menu" value="chai"><p>Results for: chai</p><ul><li>chai 1</li><li>chai 2</li><li>chai 3</li></ul>   [input values: ['chai']]
+--- wait:2500
+root: <input placeholder="Search the menu" value="chai"><p>Results for: chai</p><ul><li>chai 1</li><li>chai 2</li><li>chai 3</li></ul>   [input values: ['chai']]
+[exit 0]
