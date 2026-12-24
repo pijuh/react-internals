@@ -1,0 +1,60 @@
+# verify.log — React Internals #6: Server rendering and hydration (react-internals/ep06-server-rendering-hydration)
+# Generated 2026-12-09 21:20 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# React 19.3.1 + react-dom 19.3.1. Server parts run in Node v22.23.5 (bundled by esbuild with --packages=external); browser parts run in real Chromium 157 (ssr-demo.py, development build).
+
+## ./
+
+$ npx esbuild render-to-string.jsx --bundle --platform=node --format=esm --packages=external --jsx=automatic --log-level=warning --outfile=build/render-to-string.mjs
+[exit 0]
+
+$ node build/render-to-string.mjs
+render Counter, served = 0
+<main><h1>Seeker Cafe</h1><button>Served: <!-- -->0</button></main>
+[exit 0]
+
+$ python3 ssr-demo.py Counter.jsx --client-delay 1000 "click:Served" "wait:1200" "click:Served"
+server console: render Counter, served = 0
+server html: <main><h1>Seeker Cafe</h1><button>Served: <!-- -->0</button></main>
+root: <main><h1>Seeker Cafe</h1><button>Served: <!-- -->0</button></main>
+--- click:Served
+root: <main><h1>Seeker Cafe</h1><button>Served: <!-- -->0</button></main>
+--- wait:1200
+console.log: hydrated
+console.log: render Counter, served = 0
+console.log: effect ran in the browser
+root: <main><h1>Seeker Cafe</h1><button>Served: <!-- -->0</button></main>
+--- click:Served
+console.log: render Counter, served = 1
+root: <main><h1>Seeker Cafe</h1><button>Served: <!-- -->1</button></main>
+[exit 0]
+
+$ python3 ssr-demo.py Clock.jsx --client-delay 300 "wait:600"
+server html: <p>Rendered at <!-- -->21:20:36.217</p>
+root: <p>Rendered at <!-- -->21:20:36.217</p>
+--- wait:600
+console.log: hydrated
+console.error: Uncaught Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+root: <p>Rendered at 21:20:37.003</p>
+[exit 0]
+
+$ python3 ssr-demo.py ClockFixed.jsx --client-delay 300 "wait:600"
+server html: <p>Rendered at <!-- -->…</p>
+root: <p>Rendered at <!-- -->…</p>
+--- wait:600
+console.log: hydrated
+root: <p>Rendered at <!-- -->21:20:39.113</p>
+[exit 0]
+
+$ npx esbuild stream.jsx --bundle --platform=node --format=esm --packages=external --jsx=automatic --log-level=warning --outfile=build/stream.mjs
+[exit 0]
+
+$ node build/stream.mjs
+--- chunk at 0 ms ---
+<main><h1>Seeker Cafe</h1><!--$?--><template id="B:0"></template><p>Loading reviews...</p><!--/$--></main><script>requestAnimationFrame(function(){$RT=performance.now()});</script>
+--- chunk at 1000 ms ---
+<div hidden id="S:0"><p>Best chai in town</p></div><script>$RB=[];$RV=function(a){$RT=performance.now();for(var b=0;b<a.length;b+=2){var c=a[b],e=a[b+1];null!==e.parentNode&&e.parentNode.removeChild(e);var f=c.parentNode;if(f){var g=c.previousSibling,h=0;do{if(c&&8===c.nodeType){var d=c.data;if("/$"===d||"/&"===d)if(0===h)break;else h--;else"$"!==d&&"$?"!==d&&"$~"!==d&&"$!"!==d&&"&"!==d||h++}d=c.nextSibling;f.removeChild(c);c=d}while(c);for(;e.firstChild;)f.insertBefore(e.firstChild,c);g.data="$";g._reactRetry&&requestAnimationFrame(g._reactRetry)}}a.length=0};
+$RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))?(a.previousSibling.data="$~",$RB.push(a,b),2===$RB.length&&("number"!==typeof $RT?requestAnimationFrame($RV.bind(null,$RB)):(a=performance.now(),setTimeout($RV.bind(null,$RB),2300>a&&2E3<a?2300-a:$RT+300-a)))):b.parentNode.removeChild(b)};$RC("B:0","S:0")</script>
+[exit 0]

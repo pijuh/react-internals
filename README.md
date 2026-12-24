@@ -25,7 +25,7 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | #3 | Hooks Under the Hood | Thu 24 Dec 2026, 04:30 | [watch](https://www.youtube.com/watch?v=Wg-Ld1zF32w) | [open](https://academy.pijuh.com/courses/react-internals/episode/3) | [ep03-hooks-under-the-hood](ep03-hooks-under-the-hood/) |
 | #4 | Scheduling and Transitions | Thu 24 Dec 2026, 11:00 | [watch](https://www.youtube.com/watch?v=YEbCvy1zrjk) | [open](https://academy.pijuh.com/courses/react-internals/episode/4) | [ep04-scheduling-and-transitions](ep04-scheduling-and-transitions/) |
 | #5 | Suspense and Lazy Loading | Thu 24 Dec 2026, 14:30 | [watch](https://www.youtube.com/watch?v=lkc5nnL74WI) | [open](https://academy.pijuh.com/courses/react-internals/episode/5) | [ep05-suspense-and-lazy](ep05-suspense-and-lazy/) |
-| #6 | Server Rendering and Hydration | Thu 24 Dec 2026, 18:00 | at 18:00 | [open](https://academy.pijuh.com/courses/react-internals/episode/6) | added 24 Dec |
+| #6 | Server Rendering and Hydration | Thu 24 Dec 2026, 18:00 | [watch](https://www.youtube.com/watch?v=3yN4uoHOYJk) | [open](https://academy.pijuh.com/courses/react-internals/episode/6) | [ep06-server-rendering-hydration](ep06-server-rendering-hydration/) |
 
 ## Your turn challenges
 
